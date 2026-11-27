@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AIC 비서실</title>
+<meta name="description" content="AIC (Acting is Important Company) 대표님 전용 AI 비서실 — 피뇨 본부와 4개 팀의 오피스.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="AIC 비서실">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#FBF6EE">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app" id="app">
+
+  <header class="topbar">
+    <img class="topbar__icon" src="assets/icon-192.png" alt="AIC 비서실 아이콘" width="48" height="48">
+    <div class="topbar__text">
+      <h1 class="topbar__title">AIC 비서실</h1>
+      <p class="topbar__sub"><span class="dot dot--green"></span>Acting is Important Company · 피뇨 본부</p>
+    </div>
+    <span class="status-pill" id="officeStatus"><span class="dot dot--green"></span><span id="officeStatusText">가동 중</span></span>
+  </header>
+
+  <nav class="tabs" aria-label="비서실 메뉴">
+    <button class="tab is-active" data-tab="map" type="button" aria-pressed="true"><span class="tab__ico">🗺️</span>오피스 맵</button>
+    <button class="tab" data-tab="meeting" type="button" aria-pressed="false"><span class="tab__ico">💬</span>회의실</button>
+    <button class="tab" data-tab="work" type="button" aria-pressed="false"><span class="tab__ico">📋</span>작업실</button>
+    <button class="tab" data-tab="dept" type="button" aria-pressed="false"><span class="tab__ico">📊</span>부서현황</button>
+    <button class="tab" data-tab="memo" type="button" aria-pressed="false"><span class="tab__ico">📝</span>메모</button>
+  </nav>
+
+  <main class="content" id="content">
+
+    <!-- 오피스 맵 -->
+    <section class="panel is-active" id="panel-map" data-panel="map">
+      <div class="map-col">
+        <div class="banner">
+          <span class="banner__label">🎯 AIC 비서실 본부</span>
+          <h2 class="banner__title" id="bannerTitle">대표님, 4개 팀이 대기 중이에요</h2>
+          <p class="banner__sub" id="bannerSub">방이나 캐릭터를 눌러 보세요. 파트별 최근 보고와 다음 할 일을 바로 볼 수 있어요.</p>
+        </div>
+
+        <div class="chips" id="mapChips">
+          <button class="chip chip--motion is-on" id="motionChip" type="button" aria-pressed="true">✨ 움직임 ON</button>
+          <span class="chip" id="chipTeams">🟢 4개 팀 가동</span>
+          <span class="chip" id="chipPeople">👥 피뇨 외 4팀</span>
+        </div>
+
+        <div class="map-card">
+          <div class="map-wrap" id="mapWrap">
+            <img class="map-img" src="assets/office-map.png" alt="피뇨가 지휘실에 앉아 있고, 왼쪽 대회의실·가운데 4개 팀 책상과 동물 마스코트·오른쪽 아래 라운지로 이루어진 AIC 사무실 3D 평면도" id="mapImg">
+            <div class="badges" id="badges" aria-label="방 선택"></div>
+          </div>
+          <p class="map-hint">배지를 누르면 아래 카드가 해당 방 정보로 바뀝니다.</p>
+        </div>
+      </div>
+
+      <aside class="detail-col">
+        <article class="detail" id="roomDetail" aria-live="polite"></article>
+      </aside>
+    </section>
+
+    <!-- 회의실 -->
+    <section class="panel" id="panel-meeting" data-panel="meeting" hidden>
+      <div class="banner">
+        <span class="banner__label">💬 대회의실</span>
+        <h2 class="banner__title" id="meetingTitle">AIC 창립 회의</h2>
+        <p class="banner__sub" id="meetingMeta"></p>
+      </div>
+
+      <article class="card">
+        <h3 class="card__h">안건</h3>
+        <ol class="agenda" id="agendaList"></ol>
+      </article>
+
+      <article class="card">
+        <h3 class="card__h">결정사항</h3>
+        <ul class="decisions" id="decisionList"></ul>
+      </article>
+
+      <article class="card">
+        <h3 class="card__h">대표님 새 안건</h3>
+        <form class="memo-form" id="meetingForm">
+          <input class="input" id="meetingInput" type="text" maxlength="80" placeholder="안건 제목을 적어 주세요" required>
+          <textarea class="input input--area" id="meetingNote" rows="2" maxlength="400" placeholder="메모 (선택)"></textarea>
+          <button class="btn btn--primary" type="submit">안건 추가</button>
+        </form>
+        <ul class="added-list" id="meetingAdded"></ul>
+      </article>
+    </section>
+
+    <!-- 작업실 -->
+    <section class="panel" id="panel-work" data-panel="work" hidden>
+      <div class="banner">
+        <span class="banner__label">📋 작업실</span>
+        <h2 class="banner__title">오늘의 태스크 보드</h2>
+        <p class="banner__sub" id="workSummary"></p>
+      </div>
+      <div class="filters" id="taskFilters"></div>
+      <div class="progress"><div class="progress__bar" id="taskProgress"></div></div>
+      <ul class="tasks" id="taskList"></ul>
+      <p class="foot-note">체크한 상태는 이 기기에 저장됩니다.</p>
+    </section>
+
+    <!-- 부서현황 -->
+    <section class="panel" id="panel-dept" data-panel="dept" hidden>
+      <div class="banner">
+        <span class="banner__label">📊 부서현황</span>
+        <h2 class="banner__title">피뇨 본부 + 4개 팀</h2>
+        <p class="banner__sub">가동 상태와 현재 집중 과제, 대표님 확인을 기다리는 일을 모아 봤어요.</p>
+      </div>
+      <div class="dept-grid" id="deptGrid"></div>
+
+      <article class="card">
+        <h3 class="card__h">대표님 확인 대기</h3>
+        <ul class="pending" id="pendingList"></ul>
+      </article>
+    </section>
+
+    <!-- 메모 -->
+    <section class="panel" id="panel-memo" data-panel="memo" hidden>
+      <div class="banner">
+        <span class="banner__label">📝 메모</span>
+        <h2 class="banner__title">대표님 퀵 메모</h2>
+        <p class="banner__sub">급하게 남길 생각은 여기에. 이 기기에 저장됩니다.</p>
+      </div>
+      <article class="card">
+        <form class="memo-form" id="memoForm">
+          <textarea class="input input--area" id="memoInput" rows="3" maxlength="1000" placeholder="예: 내일 크몽 인증 결과 확인하기" required></textarea>
+          <button class="btn btn--primary" type="submit">메모 저장</button>
+        </form>
+        <ul class="memo-list" id="memoList"></ul>
+      </article>
+      <article class="card">
+        <h3 class="card__h">AIC 기본 원칙</h3>
+        <ul class="principles" id="principleList"></ul>
+      </article>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <p>AIC 비서실 · 아이폰 사파리에서 <strong>공유 → 홈 화면에 추가</strong>로 앱처럼 쓸 수 있어요.</p>
+  </footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
