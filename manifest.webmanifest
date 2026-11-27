@@ -1,7 +1,7 @@
 {
-  "name": "AIC 비서실",
-  "short_name": "AIC 비서실",
-  "description": "AIC (Acting is Important Company) 대표님 전용 AI 비서실 — 피뇨 본부와 4개 팀의 오피스.",
+  "name": "AIC 사무실",
+  "short_name": "AIC 사무실",
+  "description": "AIC (Acting is Important Company) 대표님 전용 AI 사무실 — 피뇨 본부와 3개 팀(경영·개발·셀러)의 오피스.",
   "lang": "ko",
   "dir": "ltr",
   "start_url": "./index.html",

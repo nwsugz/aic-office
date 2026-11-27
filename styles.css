@@ -1,4 +1,4 @@
-/* AIC 비서실 — warm wood & cream diorama UI */
+/* AIC 사무실 — warm wood & cream diorama UI */
 :root {
   --cream: #fbf6ee;
   --cream-2: #f6ede0;
@@ -545,10 +545,10 @@ img { -webkit-user-drag: none; user-select: none; }
   color: #8a6440;
   white-space: nowrap;
 }
-.task__dept[data-dept="지휘실"] { background: #e9f1f7; color: #3f7397; }
-.task__dept[data-dept="스팀팀"] { background: #efe9f8; color: #6f57a3; }
-.task__dept[data-dept="링크셀러팀"] { background: #fbeadf; color: #a8653a; }
-.task__dept[data-dept="신사업·투자팀"] { background: #fbf0d5; color: #94701c; }
+.task__dept[data-dept="비서실"] { background: #e9f1f7; color: #3f7397; }
+.task__dept[data-dept="경영 팀"] { background: #fbf0d5; color: #94701c; }
+.task__dept[data-dept="개발 팀"] { background: #efe9f8; color: #6f57a3; }
+.task__dept[data-dept="셀러 팀"] { background: #fbeadf; color: #a8653a; }
 .task__title { font-size: 13.5px; font-weight: 700; line-height: 1.45; color: #41332a; word-break: keep-all; }
 .task__note { font-size: 11.5px; line-height: 1.5; color: #927f6c; margin-top: 3px; word-break: keep-all; }
 .foot-note { font-size: 11px; color: #a9947f; text-align: center; margin-top: 12px; }
