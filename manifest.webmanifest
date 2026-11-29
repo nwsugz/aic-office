@@ -1,7 +1,7 @@
 {
   "name": "AIC 사무실",
   "short_name": "AIC 사무실",
-  "description": "AIC (Acting is Important Company) 대표님 전용 AI 사무실 — 피뇨 본부와 3개 팀(경영·개발·셀러)의 오피스.",
+  "description": "AIC (Acting is Important Company) 대표님 전용 AI 사무실 — 피뇨 본부와 3개 팀(경영·개발·셀러)의 오피스, 비서실 실시간 채팅방.",
   "lang": "ko",
   "dir": "ltr",
   "start_url": "./index.html",
@@ -14,5 +14,13 @@
     { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
     { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "비서실 채팅",
+      "short_name": "채팅",
+      "url": "./index.html?tab=chat",
+      "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
   ]
 }

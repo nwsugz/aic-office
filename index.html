@@ -30,7 +30,8 @@
 
   <nav class="tabs" aria-label="AIC 사무실 메뉴">
     <button class="tab is-active" data-tab="map" type="button" aria-pressed="true"><span class="tab__ico">🗺️</span>오피스 맵</button>
-    <button class="tab" data-tab="meeting" type="button" aria-pressed="false"><span class="tab__ico">💬</span>회의실</button>
+    <button class="tab" data-tab="chat" type="button" aria-pressed="false" title="비서실 채팅"><span class="tab__ico">💬</span>비서실 채팅</button>
+    <button class="tab" data-tab="meeting" type="button" aria-pressed="false"><span class="tab__ico">🏛️</span>회의실</button>
     <button class="tab" data-tab="work" type="button" aria-pressed="false"><span class="tab__ico">📋</span>작업실</button>
     <button class="tab" data-tab="dept" type="button" aria-pressed="false"><span class="tab__ico">📊</span>부서현황</button>
     <button class="tab" data-tab="memo" type="button" aria-pressed="false"><span class="tab__ico">📝</span>메모</button>
@@ -57,14 +58,62 @@
           <div class="map-wrap" id="mapWrap">
             <img class="map-img" src="assets/office-map.png" alt="피뇨가 비서실에 앉아 있고, 왼쪽 회의실·가운데 경영 팀·개발 팀·셀러 팀의 책상 3개와 동물 마스코트·오른쪽 아래 라운지로 이루어진 AIC 사무실 3D 평면도" id="mapImg">
             <div class="badges" id="badges" aria-label="방 선택"></div>
+            <button class="map-chat-btn" id="mapChatBtn" type="button" aria-label="비서실 채팅방 열기">💬 채팅방 열기</button>
           </div>
-          <p class="map-hint">배지를 누르면 아래 카드가 해당 방 정보로 바뀝니다.</p>
+          <p class="map-hint">배지를 누르면 아래 카드가 해당 방 정보로 바뀝니다 · 비서실은 💬 채팅방으로 바로 들어갈 수 있어요.</p>
         </div>
       </div>
 
       <aside class="detail-col">
         <article class="detail" id="roomDetail" aria-live="polite"></article>
       </aside>
+    </section>
+
+    <!-- 비서실 채팅 -->
+    <section class="panel" id="panel-chat" data-panel="chat" hidden>
+      <div class="banner">
+        <span class="banner__label">💬 비서실 채팅</span>
+        <h2 class="banner__title">대표님 · 피뇨 · 도키의 실시간 채팅방</h2>
+        <p class="banner__sub">@로 이름을 부르면 그 사람에게 바로 표시돼요. 현주 님과 도현 님이 각자 기기에서 같은 방을 함께 봅니다.</p>
+      </div>
+
+      <article class="chat-card">
+        <div class="chat-head">
+          <div class="chat-head__room">
+            <span class="chat-head__emoji" aria-hidden="true">🎯</span>
+            <div class="chat-head__text">
+              <div class="chat-head__title">비서실 채팅방</div>
+              <div class="chat-head__state"><span class="chat-badge" id="chatStatus"><span class="dot"></span><span id="chatStatusText">로컬 미리보기 모드</span></span></div>
+            </div>
+          </div>
+          <button class="chat-gear" id="chatSettingsBtn" type="button" aria-label="채팅방 Firebase 설정" title="Firebase 연결 설정">⚙</button>
+        </div>
+
+        <div class="chat-people" id="chatPeople" aria-label="채팅방 참여자"></div>
+
+        <div class="chat-who">
+          <span class="chat-who__label">보내는 사람</span>
+          <div class="chat-who__seg" id="chatSenderSeg" role="group" aria-label="보내는 사람 선택">
+            <button class="chat-who__btn" type="button" data-sender="현주" aria-pressed="false">현주</button>
+            <button class="chat-who__btn" type="button" data-sender="도현" aria-pressed="false">도현</button>
+          </div>
+        </div>
+
+        <div class="chat-filters" id="chatFilters" role="group" aria-label="멘션 필터"></div>
+
+        <ol class="chat-log" id="chatLog" aria-live="polite" aria-relevant="additions"></ol>
+
+        <div class="chat-mentionbar" id="chatMentionBar" aria-label="빠른 멘션"></div>
+
+        <form class="chat-form" id="chatForm" autocomplete="off">
+          <div class="chat-inputwrap">
+            <div class="mention-pop" id="mentionPop" role="listbox" aria-label="멘션 자동완성" hidden></div>
+            <textarea class="chat-input" id="chatInput" rows="1" maxlength="500" placeholder="@를 치면 자동완성 · 메시지 입력" aria-label="채팅 메시지 입력"></textarea>
+          </div>
+          <button class="chat-send" id="chatSend" type="submit" aria-label="메시지 보내기">보내기</button>
+        </form>
+        <p class="chat-foot" id="chatFoot">로컬 미리보기 모드에서는 이 기기에만 저장돼요 · ⚙에서 Firebase URL을 넣으면 두 기기가 실시간으로 이어집니다.</p>
+      </article>
     </section>
 
     <!-- 회의실 -->
@@ -150,6 +199,53 @@
     <p>AIC 사무실 · 아이폰 사파리에서 <strong>공유 → 홈 화면에 추가</strong>로 앱처럼 쓸 수 있어요.</p>
   </footer>
 </div>
+
+<!-- 채팅방 설정 모달 -->
+<div class="modal" id="chatSettings" hidden>
+  <div class="modal__backdrop" data-close="1"></div>
+  <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="chatSettingsTitle">
+    <div class="modal__head">
+      <h2 class="modal__title" id="chatSettingsTitle">⚙ 채팅방 연결 설정</h2>
+      <button class="modal__close" type="button" id="chatSettingsClose" aria-label="설정 닫기">✕</button>
+    </div>
+    <p class="modal__state" id="modalStateLine">현재 상태: <span class="chat-badge" id="chatStatusModal"><span class="dot"></span><span id="chatStatusTextModal">로컬 미리보기 모드</span></span></p>
+
+    <label class="modal__label" for="chatDbUrl">Firebase Realtime Database URL</label>
+    <input class="input" id="chatDbUrl" type="text" inputmode="url" spellcheck="false" placeholder="https://내프로젝트-default-rtdb.asia-southeast1.firebasedatabase.app">
+    <p class="modal__hint">주소만 넣어도 되고, Firebase 콘솔의 <code>firebaseConfig</code> JSON을 통째로 붙여넣어도 됩니다. 비워 두면 로컬 미리보기 모드로 돌아갑니다.</p>
+
+    <label class="modal__label" for="chatRootPath">데이터 경로</label>
+    <input class="input" id="chatRootPath" type="text" spellcheck="false" placeholder="aic-secretariat">
+
+    <div class="modal__actions">
+      <button class="btn btn--primary" type="button" id="chatSaveConfig">저장하고 연결</button>
+      <button class="btn btn--ghost" type="button" id="chatTestConfig">연결 테스트</button>
+      <button class="btn btn--ghost" type="button" id="chatLocalMode">로컬 모드로</button>
+    </div>
+    <p class="modal__result" id="chatTestResult" role="status"></p>
+
+    <div class="modal__guide">
+      <h3 class="modal__guide-h">무료 Firebase 연결 3분 가이드</h3>
+      <ol class="modal__steps">
+        <li><b>프로젝트 만들기</b> — <a href="https://console.firebase.google.com/" target="_blank" rel="noopener">console.firebase.google.com</a> 에서 <em>프로젝트 추가</em>. 이름은 아무거나(예: aic-office).</li>
+        <li><b>Realtime Database 만들기</b> — 왼쪽 메뉴 <em>빌드 → Realtime Database → 데이터베이스 만들기</em>. 위치는 <em>asia-southeast1(싱가포르)</em> 추천, 보안 규칙은 <em>테스트 모드</em>로 시작.</li>
+        <li><b>URL 복사</b> — 데이터베이스 화면 위쪽의 <code>https://…firebasedatabase.app</code> 주소를 복사해 위 칸에 붙여넣기.</li>
+        <li><b>규칙 확인</b> — <em>규칙</em> 탭이 아래처럼 <code>.read / .write</code> 허용이어야 합니다(테스트 모드는 30일 뒤 만료).
+          <pre class="modal__code">{
+  "rules": {
+    "aic-secretariat": {
+      ".read": true,
+      ".write": true
+    }
+  }
+}</pre>
+        </li>
+      </ol>
+      <p class="modal__warn">⚠️ 공개 규칙이라 URL을 아는 사람은 읽고 쓸 수 있어요. 비밀스러운 내용은 올리지 말고, 두 분만 쓰는 방으로 유지하세요.</p>
+    </div>
+  </div>
+</div>
+<script src="chat.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

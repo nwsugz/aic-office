@@ -1,0 +1,6 @@
+{
+  "databaseURL": "",
+  "root": "aic-secretariat",
+  "updatedAt": "2026-11-29",
+  "note": "Firebase Realtime Database URL을 넣으면 비서실 채팅방이 두 기기에서 실시간으로 동기화됩니다. 브라우저 ⚙ 설정에서 넣은 값(localStorage)이 있으면 그 값이 우선입니다."
+}

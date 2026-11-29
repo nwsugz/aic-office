@@ -666,6 +666,461 @@ img { -webkit-user-drag: none; user-select: none; }
 .principles__title { font-size: 12.5px; font-weight: 800; color: #4a3a2c; }
 .principles__text { font-size: 11.5px; color: #8b7865; line-height: 1.5; margin-top: 2px; word-break: keep-all; }
 
+/* ── 비서실 채팅방 ───────────────────────── */
+.map-chat-btn {
+  position: absolute;
+  left: 52.5%;
+  top: 21%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid #d9bd97;
+  background: linear-gradient(180deg, #fffaf0, #f7ead6);
+  color: #7a4f2e;
+  font-size: clamp(9px, 2.2vw, 11.5px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  box-shadow: 0 4px 11px rgba(94, 60, 33, .22);
+  animation: bob 4.6s ease-in-out infinite;
+}
+.map-chat-btn:active { transform: translate(-50%, -50%) scale(.96); }
+.motion-off .map-chat-btn { animation: none; }
+
+.detail__cta {
+  width: 100%;
+  margin-top: 12px;
+  padding: 11px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px dashed #d9b98f;
+  border-radius: 12px;
+  background: #fff6e7;
+  color: #8a5a3b;
+  font-size: 13px;
+  font-weight: 800;
+}
+.detail__cta:active { transform: scale(.99); background: #fdefdb; }
+
+.chat-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 13px 13px 14px;
+  box-shadow: var(--shadow-md);
+}
+.chat-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 11px;
+  border-bottom: 1px dashed var(--line-soft);
+}
+.chat-head__room { display: flex; align-items: center; gap: 9px; flex: 1 1 auto; min-width: 0; }
+.chat-head__emoji {
+  flex: 0 0 auto;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  font-size: 19px;
+  border-radius: 12px;
+  background: linear-gradient(160deg, #fdf3e4, #f3e3cd);
+  border: 1px solid #eedcc6;
+}
+.chat-head__text { min-width: 0; }
+.chat-head__title { font-size: 15px; font-weight: 800; color: #3d2f23; line-height: 1.25; }
+.chat-head__state { margin-top: 3px; }
+
+.chat-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: #fdf4e3;
+  color: #9a7220;
+  font-size: 10.5px;
+  font-weight: 800;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.chat-badge .dot { width: 6px; height: 6px; background: #d9a15a; box-shadow: 0 0 0 3px rgba(217, 161, 90, .16); }
+.chat-badge--local { background: #fdf4e3; border-color: #efdcbc; color: #9a7220; }
+.chat-badge--local .dot { background: #d9a15a; box-shadow: 0 0 0 3px rgba(217, 161, 90, .16); }
+.chat-badge--connecting { background: #f1f4f8; border-color: #dbe4ee; color: #5a7591; }
+.chat-badge--connecting .dot { background: #7fa3c7; box-shadow: 0 0 0 3px rgba(127, 163, 199, .16); }
+.chat-badge--live { background: var(--green-soft); border-color: #cfeada; color: #22794f; }
+.chat-badge--live .dot { background: #35b378; box-shadow: 0 0 0 3px rgba(53, 179, 120, .18); }
+.chat-badge--error { background: #fdeceb; border-color: #f3cfcb; color: #a83f36; }
+.chat-badge--error .dot { background: #d9534a; box-shadow: 0 0 0 3px rgba(217, 83, 74, .16); }
+
+.chat-gear {
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: #fbf5ea;
+  color: #8a6f52;
+  font-size: 15px;
+  line-height: 1;
+}
+.chat-gear:active { transform: scale(.95); }
+
+.chat-people {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 9px 0 1px;
+}
+.chat-people__label { margin-right: 2px; font-size: 10px; font-weight: 800; color: #ad9882; }
+.chat-people__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px 3px 3px;
+  border: 1px solid var(--line-soft);
+  border-radius: 999px;
+  background: #fdf9f2;
+  font-size: 11px;
+  font-weight: 800;
+  color: #6f5c49;
+  line-height: 1.3;
+}
+.chat-people__dot {
+  width: 17px;
+  height: 17px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #8a5a3b;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 900;
+}
+.chat-people__item[data-name="현주"] .chat-people__dot { background: #c0577a; }
+.chat-people__item[data-name="도현"] .chat-people__dot { background: #3f7bb0; }
+.chat-people__item[data-name="피뇨"] .chat-people__dot { background: #96613f; }
+.chat-people__item[data-name="도키"] .chat-people__dot { background: #2f8f6a; }
+.chat-people__role { font-size: 9px; font-weight: 700; color: #ad9882; }
+
+.chat-who { display: flex; align-items: center; gap: 8px; padding: 9px 0 8px; flex-wrap: wrap; }
+.chat-who__label { font-size: 10.5px; font-weight: 800; color: #a07f5f; white-space: nowrap; }
+.chat-who__seg {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid #ecdfcc;
+  border-radius: 999px;
+  background: #f4ebde;
+}
+.chat-who__btn {
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  padding: 5px 13px;
+  font-size: 12px;
+  font-weight: 800;
+  color: #8a7660;
+  transition: background .15s ease, color .15s ease;
+}
+.chat-who__btn.is-active { color: #fff; }
+.chat-who__btn.is-active[data-sender="현주"] { background: #c0577a; box-shadow: 0 2px 7px rgba(192, 87, 122, .32); }
+.chat-who__btn.is-active[data-sender="도현"] { background: #3f7bb0; box-shadow: 0 2px 7px rgba(63, 123, 176, .32); }
+
+.chat-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 3px 1px 9px;
+}
+.chat-filters::-webkit-scrollbar,
+.chat-mentionbar::-webkit-scrollbar { display: none; }
+.chat-filter {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fffdfa;
+  color: #7a6550;
+  font-size: 11.5px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.chat-filter.is-active {
+  background: #8a5a3b;
+  border-color: #7a4a2b;
+  color: #fff8ef;
+  box-shadow: 0 3px 9px rgba(130, 82, 47, .22);
+}
+.chat-filter__count {
+  font-size: 9.5px;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: rgba(138, 90, 59, .13);
+  color: inherit;
+}
+.chat-filter.is-active .chat-filter__count { background: rgba(255, 255, 255, .26); }
+
+.chat-log {
+  height: clamp(250px, 44vh, 420px);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 12px 5px 8px;
+  border: 1px solid var(--line-soft);
+  border-radius: 16px;
+  background: linear-gradient(180deg, #fffaf2 0%, #fffdf9 100%);
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+.msg { display: flex; align-items: flex-start; gap: 8px; }
+.msg--mine { flex-direction: row-reverse; }
+.msg[data-from="현주"] { --pc: #c0577a; --pc-soft: #fceff4; --pc-line: #f3d5e1; }
+.msg[data-from="도현"] { --pc: #3f7bb0; --pc-soft: #eef4fa; --pc-line: #d6e4f1; }
+.msg[data-from="피뇨"] { --pc: #96613f; --pc-soft: #fcf2e6; --pc-line: #eeddc8; }
+.msg[data-from="도키"] { --pc: #2f8f6a; --pc-soft: #eaf6ef; --pc-line: #cfeada; }
+.msg__avatar {
+  flex: 0 0 auto;
+  width: 29px;
+  height: 29px;
+  margin-top: 2px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--pc, #8a5a3b);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 900;
+}
+.msg__body { min-width: 0; max-width: 79%; }
+.msg--mine .msg__body { display: flex; flex-direction: column; align-items: flex-end; }
+.msg__meta { display: flex; align-items: baseline; gap: 6px; padding: 0 2px; margin-bottom: 3px; }
+.msg--mine .msg__meta { flex-direction: row-reverse; }
+.msg__name { font-size: 11px; font-weight: 800; color: var(--pc, #8a5a3b); }
+.msg__time { font-size: 9.5px; color: #b3a08c; }
+.msg__bubble {
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 4px 14px 14px 14px;
+  background: #fff;
+  color: #453528;
+  font-size: 13px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+  box-shadow: 0 1px 2px rgba(107, 66, 41, .05);
+}
+.msg--mine .msg__bubble {
+  border-color: var(--pc-line, #f3d5e1);
+  border-radius: 14px 4px 14px 14px;
+  background: var(--pc-soft, #fceff4);
+}
+.msg--grouped .msg__avatar { visibility: hidden; }
+.msg--grouped .msg__name { display: none; }
+.msg__fail { margin-top: 3px; font-size: 10.5px; font-weight: 700; color: #c0504a; }
+.chat-empty { padding: 30px 8px; text-align: center; font-size: 12px; color: #ad9882; }
+
+.mention {
+  display: inline-block;
+  margin: 0 1px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #f3e8d8;
+  color: #8a5a3b;
+  font-size: .92em;
+  font-weight: 800;
+  line-height: 1.5;
+}
+.mention--현주 { background: #fceff4; color: #b5456b; }
+.mention--도현 { background: #eef4fa; color: #356f9f; }
+.mention--피뇨 { background: #f7ead9; color: #8a5a3b; }
+.mention--도키 { background: #eaf6ef; color: #2a7f5e; }
+
+.chat-mentionbar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  overflow-x: auto;
+  padding: 10px 1px 7px;
+  scrollbar-width: none;
+}
+.chat-mentionbar__label { flex: 0 0 auto; font-size: 10px; font-weight: 800; color: #ad9882; white-space: nowrap; }
+.quick-mention {
+  flex: 0 0 auto;
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fffdfa;
+  color: #8a5a3b;
+  font-size: 11.5px;
+  font-weight: 800;
+  white-space: nowrap;
+  transition: transform .12s ease, background .12s ease;
+}
+.quick-mention:active { transform: scale(.95); }
+.quick-mention--현주 { background: #fdf1f5; border-color: #f3d5e1; color: #b5456b; }
+.quick-mention--도현 { background: #eff5fb; border-color: #d6e4f1; color: #356f9f; }
+.quick-mention--피뇨 { background: #fbf2e6; border-color: #eeddc8; color: #8a5a3b; }
+.quick-mention--도키 { background: #ecf7f1; border-color: #cfeada; color: #2a7f5e; }
+
+.chat-form { display: flex; align-items: flex-end; gap: 7px; }
+.chat-inputwrap { position: relative; flex: 1 1 auto; min-width: 0; }
+.chat-input {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  max-height: 132px;
+  overflow-y: auto;
+  padding: 11px 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fffdfa;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.45;
+  resize: none;
+}
+.chat-input::placeholder { color: #b3a08c; }
+.chat-input:focus {
+  outline: none;
+  border-color: var(--wood-soft);
+  box-shadow: 0 0 0 3px rgba(201, 166, 135, .22);
+}
+.chat-send {
+  flex: 0 0 auto;
+  padding: 12px 15px;
+  border: 0;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #96613f, #7f4f2e);
+  color: #fff8ef;
+  font-size: 13px;
+  font-weight: 800;
+  box-shadow: 0 4px 12px rgba(130, 82, 47, .24);
+}
+.chat-send:active { transform: scale(.97); }
+.chat-foot { margin-top: 9px; text-align: center; font-size: 10.5px; line-height: 1.5; color: #ad9882; word-break: keep-all; }
+.chat-foot--live { color: #3f8c67; font-weight: 700; }
+
+.mention-pop {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% + 8px);
+  z-index: 20;
+  max-height: 196px;
+  overflow-y: auto;
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fffdf9;
+  box-shadow: var(--shadow-md);
+}
+.mention-pop[hidden] { display: none; }
+.mention-pop__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 9px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #4a3a2c;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: left;
+}
+.mention-pop__item.is-active { background: #f7eee1; }
+.mention-pop__avatar {
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #96613f;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 900;
+}
+.mention-pop__avatar[data-name="현주"] { background: #c0577a; }
+.mention-pop__avatar[data-name="도현"] { background: #3f7bb0; }
+.mention-pop__avatar[data-name="도키"] { background: #2f8f6a; }
+
+/* 설정 모달 */
+.modal { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 16px; }
+.modal[hidden] { display: none; }
+.modal__backdrop { position: absolute; inset: 0; background: rgba(58, 40, 26, .44); }
+.modal__panel {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  max-height: 86vh;
+  overflow-y: auto;
+  padding: 18px 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--card);
+  box-shadow: 0 18px 48px rgba(58, 40, 26, .3);
+  -webkit-overflow-scrolling: touch;
+}
+.modal__head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.modal__title { flex: 1 1 auto; font-size: 16px; font-weight: 800; color: #3d2f23; }
+.modal__close {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 10px;
+  background: #f5ecdf;
+  color: #8a6f52;
+  font-size: 13px;
+  font-weight: 800;
+}
+.modal__state { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 13px; font-size: 11.5px; color: #8a7660; }
+.modal__label { display: block; margin: 12px 0 5px; font-size: 11.5px; font-weight: 800; color: #8a6440; }
+.modal__hint { margin-top: 5px; font-size: 10.5px; line-height: 1.55; color: #ad9882; }
+.modal__hint code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; background: #f7f0e4; padding: 1px 4px; border-radius: 4px; }
+.modal__actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 13px; }
+.modal__actions .btn--primary { flex: 1 1 auto; }
+.modal__result { margin-top: 9px; font-size: 11.5px; line-height: 1.5; color: #8a7660; word-break: keep-all; }
+.modal__result.is-ok { color: #22794f; font-weight: 700; }
+.modal__result.is-bad { color: #a83f36; font-weight: 700; }
+.modal__guide { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--line); }
+.modal__guide-h { margin-bottom: 8px; font-size: 12.5px; font-weight: 800; color: #6b5238; }
+.modal__steps { display: flex; flex-direction: column; gap: 8px; padding-left: 18px; list-style: decimal; font-size: 11.5px; line-height: 1.6; color: #6f5c49; word-break: keep-all; }
+.modal__steps em { font-style: normal; font-weight: 700; color: #8a5a3b; }
+.modal__steps a { color: #3f7bb0; }
+.modal__code {
+  display: block;
+  margin-top: 6px;
+  padding: 9px 10px;
+  overflow-x: auto;
+  border-radius: 9px;
+  background: #f7f0e4;
+  color: #5b4837;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10.5px;
+  line-height: 1.45;
+  white-space: pre;
+}
+.modal__warn { margin-top: 10px; font-size: 10.5px; line-height: 1.5; color: #a8724a; word-break: keep-all; }
+
 /* ── footer ─────────────────────────────── */
 .foot {
   margin-top: 20px;
@@ -689,11 +1144,20 @@ img { -webkit-user-drag: none; user-select: none; }
   .badge { font-size: 12.5px; padding: 6px 11px; }
   .dept-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .card { padding: 18px 18px 19px; }
+  .chat-card { padding: 16px 18px 18px; }
+  .chat-log { height: 420px; }
+  .msg__body { max-width: 68%; }
+  .chat-input { font-size: 15px; }
 }
 
 /* 좁은 화면: 배지 7개가 서로 겹치지 않도록 글자·여백을 줄임 */
 @media (max-width: 400px) {
   .badge { font-size: 9px; padding: 4px 7px; gap: 3px; }
+  .tab { font-size: 10.5px; padding: 8px 2px 7px; gap: 2px; }
+  .tab__ico { font-size: 15px; }
+  .chat-log { height: 48vh; }
+  .msg__body { max-width: 84%; }
+  .chat-send { padding: 12px 13px; }
 }
 
 @media (max-width: 360px) {

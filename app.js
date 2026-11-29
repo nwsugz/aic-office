@@ -391,24 +391,28 @@
   }
 
   /* ── 탭 ─────────────────────────────────── */
+  function activateTab(name) {
+    var tabs = document.querySelectorAll('.tab');
+    for (var j = 0; j < tabs.length; j++) {
+      var on = tabs[j].getAttribute('data-tab') === name;
+      tabs[j].classList.toggle('is-active', on);
+      tabs[j].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    var panels = document.querySelectorAll('.panel');
+    for (var k = 0; k < panels.length; k++) {
+      var show = panels[k].getAttribute('data-panel') === name;
+      panels[k].classList.toggle('is-active', show);
+      if (show) panels[k].removeAttribute('hidden');
+      else panels[k].setAttribute('hidden', '');
+    }
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
   function bindTabs() {
     var tabs = document.querySelectorAll('.tab');
     for (var i = 0; i < tabs.length; i++) {
       tabs[i].addEventListener('click', function () {
-        var name = this.getAttribute('data-tab');
-        for (var j = 0; j < tabs.length; j++) {
-          var on = tabs[j] === this;
-          tabs[j].classList.toggle('is-active', on);
-          tabs[j].setAttribute('aria-pressed', on ? 'true' : 'false');
-        }
-        var panels = document.querySelectorAll('.panel');
-        for (var k = 0; k < panels.length; k++) {
-          var show = panels[k].getAttribute('data-panel') === name;
-          panels[k].classList.toggle('is-active', show);
-          if (show) panels[k].removeAttribute('hidden');
-          else panels[k].setAttribute('hidden', '');
-        }
-        window.scrollTo({ top: 0, behavior: 'auto' });
+        activateTab(this.getAttribute('data-tab'));
       });
     }
   }
@@ -467,6 +471,16 @@
     head.appendChild(emo);
     head.appendChild(meta);
     box.appendChild(head);
+
+    if (room.id === 'hq') {
+      var cta = el('button', 'detail__cta', '💬 비서실 채팅방 열기');
+      cta.type = 'button';
+      cta.addEventListener('click', function () {
+        if (window.AICChat && window.AICChat.open) window.AICChat.open();
+        else activateTab('chat');
+      });
+      box.appendChild(cta);
+    }
 
     var blocks = [
       { label: '역할', text: room.role, cls: '' },
@@ -754,7 +768,10 @@
     renderMemos();
     bindMemoForm();
     renderPrinciples();
+    if (window.AICChat && window.AICChat.init) window.AICChat.init();
   }
+
+  window.AICOffice = { activateTab: activateTab };
 
   function boot() {
     bindTabs();
