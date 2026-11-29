@@ -210,6 +210,27 @@ def main():
             a.wait_for_timeout(200)
             a.screenshot(path=os.path.join(SHOTS, "preview-chat-live-mode.png"))
 
+            # UI로 URL 입력 → 저장하고 연결 (실제 사용자 흐름)
+            ctx_c = browser.new_context(viewport={"width": 1280, "height": 900})
+            c = ctx_c.new_page()
+            c.on("console", lambda m: errors.append("console: " + m.text) if m.type == "error" else None)
+            c.on("pageerror", lambda e: errors.append("pageerror: %s" % e))
+            c.goto("http://127.0.0.1:%d/index.html?tab=chat" % STATIC_PORT, wait_until="load")
+            c.wait_for_selector("#panel-chat:not([hidden])", timeout=8000)
+            check("설정 UI: 처음엔 로컬 모드", "로컬 미리보기 모드" in c.locator("#chatStatusText").inner_text())
+            c.click("#chatSettingsBtn")
+            c.fill("#chatDbUrl", "http://127.0.0.1:%d" % FAKE_PORT)
+            c.click("#chatTestConfig")
+            c.wait_for_timeout(600)
+            check("설정 UI: 연결 테스트 성공", "연결 성공" in c.locator("#chatTestResult").inner_text(),
+                  c.locator("#chatTestResult").inner_text())
+            c.click("#chatSaveConfig")
+            c.wait_for_selector("#chatStatusText:text('실시간 연결됨')", timeout=10000)
+            check("설정 UI: 저장 후 실시간 연결", "실시간 연결됨" in c.locator("#chatStatusText").inner_text())
+            c.wait_for_selector("#chatLog .msg", timeout=8000)
+            check("설정 UI: 서버 메시지 3건 불러옴", c.locator("#chatLog .msg").count() == 3, c.locator("#chatLog .msg").count())
+            ctx_c.close()
+
             # 로컬 모드로 되돌리기
             a.click("#chatSettingsBtn")
             a.click("#chatLocalMode")
