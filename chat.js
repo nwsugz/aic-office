@@ -728,11 +728,15 @@
     renderMentionBar();
     autoGrow($('#chatInput'));
 
-    var seeded = chat.config.databaseURL ? [] : seedLocal();
-    chat.messages = seeded.length ? seeded : readLocal();
-    setStatus('local');
-    renderFilters();
-    renderMessages();
+    if (chat.config.databaseURL) {
+      startSync();
+    } else {
+      var seeded = seedLocal();
+      chat.messages = seeded.length ? seeded : readLocal();
+      setStatus('local');
+      renderFilters();
+      renderMessages();
+    }
 
     // data/chat-config.json 기본값 (localStorage 설정이 비어 있을 때만 사용)
     var savedUrl = (readJSON(KEY.config, {}) || {}).databaseURL || '';
